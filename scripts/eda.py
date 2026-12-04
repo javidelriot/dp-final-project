@@ -8,9 +8,9 @@ Which rows feed each output (leakage policy)
   label ambiguity): **all kept projects** (raw table for the overview). These numbers do not
   inform any modelling choice that could be tuned to the test set.
 * Anything that informs modelling (term statistics, boilerplate terms, the dummy baseline,
-  the example abstracts): **training part of split_v1 only**.
+  the example abstracts): **training part of the current split (split_v2) only**.
 
-Requires ``data/splits/split_v1.json`` (``python scripts/make_split.py``).
+Requires ``data/splits/split_v2.json`` (``python scripts/make_split.py``).
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from cordis import RESULTS_DIR
 from cordis.data import CACHE_DIR, load_projects, load_scivoc
 from cordis.labels import build_labels
 from cordis.plotting import ACCENT, SERIES, TEXT, TEXT_MUTED, save, setup_style
-from cordis.splits import apply_split
+from cordis.splits import SPLIT_PATHS, apply_split, crossing_groups, load_split, summary_group_ids
 
 OUT = RESULTS_DIR / "phase0"
 SEED = 42
@@ -71,24 +71,27 @@ def dataset_overview(raw: pd.DataFrame, labelled: pd.DataFrame, train: pd.DataFr
             "n_unique": [raw[c].nunique() for c in raw.columns],
         }
     )
-    # Exact duplicate abstracts: a potential source of train/test leakage.
-    dup = labelled[labelled.duplicated("summary", keep=False)]
-    test_ids = set(test["projectID"])
-    groups = dup.groupby("summary")["projectID"].apply(list)
-    crossing = sum(1 for ids in groups if {i in test_ids for i in ids} == {True, False})
+    # Duplicate abstracts (same normalized text, as used for the split grouping): leakage risk.
+    keys = pd.Series(summary_group_ids(labelled["summary"]), index=labelled.index)
+    dup = labelled[keys.duplicated(keep=False)]
+    n_groups = keys[keys.duplicated(keep=False)].nunique()
+    v1_crossing = crossing_groups(labelled, *load_split(SPLIT_PATHS[1]))
+    crossing = crossing_groups(labelled, train["projectID"].tolist(), test["projectID"].tolist())
     stats = {
         "raw_rows": int(len(raw)),
         "raw_columns": int(raw.shape[1]),
         "dup_summary_projects": int(len(dup)),
-        "dup_summary_groups": int(len(groups)),
+        "dup_summary_groups": int(n_groups),
+        "dup_summary_groups_crossing_split_v1": int(v1_crossing),
         "dup_summary_groups_crossing_split": int(crossing),
     }
     text = f"""# Dataset overview (raw `projects.xlsx`)
 
 * Rows: **{len(raw):,}** · Columns: **{raw.shape[1]}**
 * Kept after label construction: **{len(labelled):,}** · train+validation **{len(train):,}** · test **{len(test):,}**
-* Exact duplicate abstracts among kept projects: **{len(dup)}** projects in **{len(groups)}** groups,
-  **{crossing}** of which straddle the train/test split.
+* Duplicate abstracts among kept projects (identical after collapsing whitespace and lower-casing):
+  **{len(dup)}** projects in **{n_groups}** groups. **{v1_crossing}** groups straddled split_v1;
+  **{crossing}** straddle the current split_v2, which keeps each group on one side (DATA_LOG D08).
 
 {md_table(table)}
 
@@ -145,7 +148,7 @@ def baseline(train: pd.DataFrame) -> dict:
     X = np.zeros((len(train), 1))
     result = {"model": "DummyClassifier(strategy='most_frequent')",
               "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
-              "data": "train+validation part of split_v1", "n": int(len(train))}
+              "data": "train+validation part of split_v2", "n": int(len(train))}
     for level in ("l2", "l1"):
         y = train[f"{level}_code"].to_numpy()
         scores = cross_validate(DummyClassifier(strategy="most_frequent"), X, y, cv=cv,
@@ -358,7 +361,7 @@ def write_summary(n_total: int, labelled, train, test, ov, cls, base, length, ge
     rows = [
         ("Raw projects", f"{n_total:,}"),
         ("Kept (≥ 1 code with ≥ 2 segments)", f"{len(labelled):,} ({100 * len(labelled) / n_total:.2f} %; statement ≈ 90.31 %)"),
-        ("Train+validation / test (split_v1)", f"{len(train):,} / {len(test):,}"),
+        ("Train+validation / test (split_v2)", f"{len(train):,} / {len(test):,}"),
         ("Level-2 classes / level-1 classes", f"{cls['l2_n_classes']} / {cls['l1_n_classes']}"),
         ("Level-2 largest class", cls["l2_largest"]),
         ("Level-2 smallest class", cls["l2_smallest"]),
@@ -374,8 +377,9 @@ def write_summary(n_total: int, labelled, train, test, ov, cls, base, length, ge
          f"{length['n_over_512_tokens_estimate']:,} ({length['pct_over_512_tokens_estimate']} %); "
          f"{length['n_over_512_tokens_by_ratio']['1.5']} at 1.5 tok/word"),
         ("Abstracts with < 20 / < 50 words (kept, not removed)", f"{length['n_under_20_words']} / {length['n_under_50_words']}"),
-        ("Duplicate abstracts (projects / groups / groups across split)",
-         f"{ov['dup_summary_projects']} / {ov['dup_summary_groups']} / {ov['dup_summary_groups_crossing_split']}"),
+        ("Duplicate abstracts: projects / groups", f"{ov['dup_summary_projects']} / {ov['dup_summary_groups']}"),
+        ("Duplicate groups straddling train/test: split_v1 → split_v2",
+         f"{ov['dup_summary_groups_crossing_split_v1']} → {ov['dup_summary_groups_crossing_split']}"),
         ("Start years / coordinator countries", f"{geo['year_min']}–{geo['year_max']} / {geo['n_countries']}"),
         ("Train vocabulary (lemmas, no stop words) / tokens", f"{terms['vocab_size']:,} / {terms['n_tokens']:,}"),
     ]
@@ -384,7 +388,10 @@ def write_summary(n_total: int, labelled, train, test, ov, cls, base, length, ge
     text = f"""# Phase 0 summary
 
 Generated by `scripts/eda.py`. Description statistics use all kept projects; term statistics and
-the baseline use only the training part of `data/splits/split_v1.json`.
+the baseline use only the training part of `data/splits/split_v2.json`.
+
+**Why split v2:** in split_v1, {ov['dup_summary_groups_crossing_split_v1']} groups of identical abstracts had copies in both train and test
+(leakage); split_v2 keeps every such group on one side. See `docs/DATA_LOG.md` (D08).
 
 {table}
 

@@ -1,7 +1,7 @@
 {
   "model": "DummyClassifier(strategy='most_frequent')",
   "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
-  "data": "train+validation part of split_v1",
+  "data": "train+validation part of split_v2",
   "n": 25585,
   "l2": {
     "accuracy_mean": 0.1083,

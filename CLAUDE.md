@@ -48,13 +48,20 @@ they are needed for the ambiguity analysis.
 ## Methodology rules (non-negotiable)
 
 1. **One fixed split for every experiment**: stratified by level-2 label, 80 % train+validation / 20 % test, `random_state=42`,
-   stored as project IDs in `data/splits/split_v1.json` (this file IS committed). All experiments load it.
+   with projects that share an identical abstract kept on the same side (StratifiedGroupKFold, first fold = test),
+   stored as project IDs in `data/splits/split_v2.json` (committed; `load_split()` defaults to it). All experiments load it.
+   `split_v1.json` (no grouping, leaked 8–11 duplicate groups) is kept only for traceability — see docs/DATA_LOG.md D08.
 2. **The test set is not touched** until the evaluation phase. Hyperparameters are chosen by `StratifiedKFold(5, shuffle=True, random_state=42)`
    cross-validation (or a fixed validation split for neural models) inside train+validation.
 3. **No leakage**: vectorizers, vocabularies, IDF, trained embeddings and scalers are fitted on training folds only —
    use `sklearn.pipeline.Pipeline` inside `GridSearchCV`.
 4. **Model-selection metric: macro-F1** (`scoring="f1_macro"`). Always also report accuracy and the per-class report.
 5. Seeds fixed everywhere (`numpy`, `random`, `torch`). Every result file records its configuration.
+6. **Every operation that modifies, filters, splits, transforms or represents the data**
+   (cleaning, labelling, splitting, preprocessing, vectorization, embedding, feature scaling,
+   subsampling) **gets an entry in docs/DATA_LOG.md** using its template, in the same commit as
+   the code. Update the README table too. Model training and evaluation are not logged there
+   unless they change the data a model sees.
 
 ## Repo conventions
 

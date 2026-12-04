@@ -2,8 +2,9 @@
 
 * Rows: **35,378** · Columns: **19**
 * Kept after label construction: **31,982** · train+validation **25,585** · test **6,397**
-* Exact duplicate abstracts among kept projects: **40** projects in **19** groups,
-  **8** of which straddle the train/test split.
+* Duplicate abstracts among kept projects (identical after collapsing whitespace and lower-casing):
+  **46** projects in **22** groups. **11** groups straddled split_v1;
+  **0** straddle the current split_v2, which keeps each group on one side (DATA_LOG D08).
 
 | column | dtype | missing | missing_% | n_unique |
 |---|---|---|---|---|
