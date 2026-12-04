@@ -1,0 +1,17 @@
+# Python 3.11. Install with:
+#   pip install -r requirements.txt && pip install -e .
+# Direct dependencies only, pinned. Torch / transformers are added in later phases.
+pandas==3.1.2
+pyarrow==26.0.1          # parquet cache of the parsed projects table
+openpyxl==3.1.5
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+wordcloud==1.9.6
+spacy==3.8.18
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+gensim==4.4.0
+pytest==9.2.0
+jupyter==1.1.1

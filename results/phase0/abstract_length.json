@@ -1,0 +1,19 @@
+{
+  "min": 1,
+  "p5": 177,
+  "median": 276,
+  "mean": 265.3,
+  "p95": 307,
+  "max": 587,
+  "n_under_20_words": 18,
+  "n_under_50_words": 64,
+  "n_over_512_tokens_by_ratio": {
+    "1.3": 23,
+    "1.4": 30,
+    "1.5": 47
+  },
+  "bert_word_limit_estimate": 392,
+  "n_over_512_tokens_estimate": 23,
+  "pct_over_512_tokens_estimate": 0.07,
+  "assumption": "1.3 WordPiece tokens per whitespace word (rough estimate)"
+}

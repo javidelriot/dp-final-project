@@ -1,0 +1,48 @@
+code,name,level,count
+23,natural sciences,1,12523
+25,engineering and technology,1,6625
+29,social sciences,1,5907
+21,medical and health sciences,1,5134
+31,humanities,1,1146
+27,agricultural sciences,1,647
+23/49,biological sciences,2,3464
+23/47,computer and information sciences,2,2912
+23/43,physical sciences,2,2613
+25/67,environmental engineering,2,2023
+21/35,basic medicine,2,1914
+25/73,"electrical engineering, electronic engineering, information engineering",2,1909
+29/91,economics and business,2,1895
+21/39,clinical medicine,2,1888
+23/53,chemical sciences,2,1586
+29/101,sociology,2,1405
+29/99,social geography,2,1148
+23/45,earth and related environmental sciences,2,1019
+25/63,materials engineering,2,955
+23/51,mathematics,2,929
+29/97,political sciences,2,847
+21/37,medical biotechnology,2,707
+21/33,health sciences,2,616
+25/75,mechanical engineering,2,567
+27/81,"agriculture, forestry, and fisheries",2,458
+31/113,history and archaeology,2,342
+25/77,civil engineering,2,316
+31/107,languages and literature,2,311
+29/93,psychology,2,287
+25/69,nanotechnology,2,250
+31/111,"philosophy, ethics and religion",2,235
+25/59,other engineering and technologies,2,221
+31/109,arts,2,194
+29/89,law,2,147
+29/105,educational sciences,2,137
+27/83,animal and dairy science,2,132
+25/65,chemical engineering,2,130
+25/57,medical engineering,2,129
+25/61,industrial biotechnology,2,95
+31/115,other humanities,2,64
+29/103,media and communications,2,41
+27/79,agricultural biotechnology,2,33
+25/71,environmental biotechnology,2,30
+27/87,veterinary sciences,2,24
+21/41,other medical sciences,2,9
+27/85,other agricultural sciences,2,0
+29/95,other social sciences,2,0

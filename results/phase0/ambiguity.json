@@ -1,0 +1,21 @@
+{
+  "n_projects": 31982,
+  "l2_single_ancestor_pct": 32.23,
+  "l2_majority_differs_pct": 12.11,
+  "l1_single_ancestor_pct": 46.88,
+  "l1_majority_differs_pct": 11.59,
+  "l2_n_ancestors_distribution": {
+    "1": 10307,
+    "2": 10172,
+    "3": 7126,
+    "4": 3368,
+    "5": 1005,
+    "6": 4
+  },
+  "statement_expected": {
+    "l2_single": 32,
+    "l2_majority_differs": 12,
+    "l1_single": 47,
+    "l1_majority_differs": 12
+  }
+}
