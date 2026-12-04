@@ -1,0 +1,21 @@
+lemma,doc_freq_%_train,status
+provide,40.7,survives
+new,50.5,removed by max_df=0.5
+project,63.2,removed by max_df=0.5
+aim,40.9,survives
+address,21.5,survives
+include,27.2,survives
+development,36.5,survives
+term,15.0,survives
+develop,52.4,removed by max_df=0.5
+use,33.7,survives
+objective,22.2,survives
+challenge,21.3,survives
+different,22.0,survives
+long,12.5,survives
+approach,33.7,survives
+base,41.3,survives
+combine,19.4,survives
+large,22.6,survives
+method,21.2,survives
+result,28.4,survives

@@ -1,0 +1,93 @@
+{
+  "best_params": {
+    "ngram_range": "(1,2)",
+    "C": 10.0,
+    "class_weight": "balanced"
+  },
+  "cv_scores": {
+    "f1_macro": {
+      "mean": 0.3877,
+      "std": 0.0046,
+      "train_mean": 0.9763,
+      "folds": [
+        0.3895,
+        0.3823,
+        0.3924,
+        0.3923,
+        0.3822
+      ]
+    },
+    "accuracy": {
+      "mean": 0.5285,
+      "std": 0.0042,
+      "train_mean": 0.9624,
+      "folds": [
+        0.5249,
+        0.523,
+        0.529,
+        0.5349,
+        0.5306
+      ]
+    }
+  },
+  "convergence": {
+    "max_iter": 3000,
+    "max_lbfgs_iterations_used": 255,
+    "all_converged": true
+  },
+  "runtime_seconds": {
+    "grid_search": 1103.3,
+    "total_script": 1412.7
+  },
+  "config": {
+    "experiment": "Exp. 1 \u2014 TF-IDF + logistic regression",
+    "split": "data/splits/split_v2.json",
+    "data": "train+validation only (test not used)",
+    "n_train": 25585,
+    "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+    "selection_metric": "f1_macro",
+    "vectorizer": {
+      "min_df": "5",
+      "max_df": "0.5",
+      "sublinear_tf": "True",
+      "token_pattern": "(?u)\\b\\w+\\b"
+    },
+    "classifier": "LogisticRegression(solver='lbfgs', max_iter=3000, random_state=42)",
+    "param_grid": {
+      "tfidf__ngram_range": [
+        "(1, 1)",
+        "(1, 2)"
+      ],
+      "clf__C": [
+        "0.1",
+        "1",
+        "10",
+        "100"
+      ],
+      "clf__class_weight": [
+        "None",
+        "balanced"
+      ]
+    },
+    "preprocessing": {
+      "spacy_version": "3.8.18",
+      "model": "en_core_web_sm",
+      "model_version": "3.8.0",
+      "disabled_components": [
+        "parser",
+        "ner"
+      ],
+      "filters": [
+        "is_alpha",
+        "not is_stop",
+        "pos in ['ADJ', 'NOUN', 'PROPN', 'VERB']",
+        "len(lemma) >= 3"
+      ],
+      "lowercase": true,
+      "lemma_overrides": {
+        "datum": "data"
+      }
+    },
+    "sklearn_version": "1.9.1"
+  }
+}

@@ -4,6 +4,8 @@
 # Cached arrays, embeddings, model weights
 *.npy
 *.pt
+*.joblib
+/models/
 data/cache/
 # Experiment tracking / Hydra-style outputs
 wandb/

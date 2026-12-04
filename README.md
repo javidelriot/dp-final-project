@@ -17,3 +17,5 @@ considered and the code that implements it.
 | D06 | Split v1: stratified 80/20, seed 42 *(superseded by D08)* | 31,982 → 25,585 + 6,397 | 39 / 6 |
 | D07 | EDA decisions: train-only term statistics, short abstracts kept, duplicates detected | no change | 39 / 6 |
 | D08 | **Split v2** (current): stratified 80/20 keeping identical abstracts on one side | 31,982 → 25,585 + 6,397 | 39 / 6 |
+| D09 | Lemmatization and token filtering (spaCy; content words only, no stop words); stateless | 31,982 → 31,982 lemma strings | 39 / 6 |
+| D10 | TF-IDF (min_df=5, max_df=0.5, sublinear tf), fitted inside each CV fold; unigrams + bigrams selected | 25,585 → 25,585 × 125,681 features | 39 / 6 |

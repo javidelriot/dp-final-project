@@ -1,0 +1,3 @@
+ngram_range,all_terms,df_1_terms (hapax),removed_by_min_df=5,removed_by_max_df=0.5,final_vocabulary,final_%_of_terms,final_%_of_token_occurrences
+"(1,1)",81237,48136,63856,3,17378,21.4,94.5
+"(1,2)",1877821,1411098,1752137,3,125681,6.7,68.1
